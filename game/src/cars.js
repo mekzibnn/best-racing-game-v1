@@ -89,27 +89,28 @@ export class CarMesh {
   }
 
   // Cockpit for the POV camera: dashboard + a steering wheel that turns.
+  // Kept low and forward so the road stays visible over it.
   addCockpit() {
-    const dark = new THREE.MeshStandardMaterial({ color: 0x14161a, roughness: 0.85 });
-    const dash = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.22, 0.5), dark);
-    dash.position.set(0, 0.92, -0.55);
+    const dark = new THREE.MeshStandardMaterial({ color: 0x23262c, roughness: 0.85 });
+    const dash = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.15, 0.42), dark);
+    dash.position.set(0, 0.82, -0.72);
     this.group.add(dash);
-    const dashTop = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.06, 0.28), dark);
-    dashTop.position.set(0, 1.04, -0.42);
+    const dashTop = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.05, 0.24), dark);
+    dashTop.position.set(0, 0.90, -0.60);
     dashTop.rotation.x = -0.25;
     this.group.add(dashTop);
     // Steering wheel: torus + spokes, tilted towards the driver.
     const wheel = new THREE.Group();
     const rim = new THREE.Mesh(
-      new THREE.TorusGeometry(0.19, 0.022, 10, 28),
-      new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.6 }));
+      new THREE.TorusGeometry(0.17, 0.02, 10, 28),
+      new THREE.MeshStandardMaterial({ color: 0x2a2a2a, roughness: 0.6 }));
     wheel.add(rim);
-    const spoke = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.03, 0.02), dark);
+    const spoke = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.028, 0.018), dark);
     wheel.add(spoke);
-    const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.05, 12), dark);
+    const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.05, 12), dark);
     hub.rotation.x = Math.PI / 2;
     wheel.add(hub);
-    wheel.position.set(0, 0.98, -0.28);
+    wheel.position.set(0, 0.92, -0.38);
     wheel.rotation.x = -0.5;
     this.group.add(wheel);
     this.steerWheel = wheel;

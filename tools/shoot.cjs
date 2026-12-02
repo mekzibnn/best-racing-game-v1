@@ -14,6 +14,7 @@ const MIME = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/jav
 
 const SHOTS = [
   { name: "cover", file: "1-cover.jpg" },
+  { name: "cockpit", file: "0-cockpit.jpg" },
   { name: "cover2", file: "0-cover2.jpg" },
   { name: "chase", file: "2-chase.jpg" },
   { name: "start", file: "3-start.jpg" },

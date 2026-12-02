@@ -237,6 +237,8 @@ class Game {
     let pInput;
     if (this.shotMode === 'chase') {
       pInput = { throttle: 0.7, brake: 0, steer: -0.6 }; // staged drift
+    } else if (this.shotMode === 'cockpit') {
+      pInput = { throttle: 0.6, brake: 0, steer: 0.35 }; // wheel visibly turned
     } else if (this.shotMode) {
       pInput = { throttle: 0.6, brake: 0, steer: 0 };
     } else {
@@ -371,9 +373,9 @@ class Game {
     const mode = this.cameraMode;
     if (mode === 'cockpit') {
       const m = this.meshes[0].group;
-      targetPos = m.localToWorld(new THREE.Vector3(0, 1.04, 0.45));
+      targetPos = m.localToWorld(new THREE.Vector3(0, 1.10, 0.55));
       targetLook = p.pos.clone().addScaledVector(fwd, 14);
-      targetLook.y = 0.9;
+      targetLook.y = 0.75;
       if (this.playerCabin) this.playerCabin.visible = false;
     } else {
       if (this.playerCabin) this.playerCabin.visible = true;
@@ -400,10 +402,12 @@ class Game {
         targetLook.y = 1.1;
       }
     }
-    // Smooth follow + speed shake.
-    const k = mode === 'overview' ? 1 : Math.min(1, dt * 6);
+    // Smooth follow + speed shake. Staged shots snap: the camera starts at
+    // the world origin, and an exponential follow would still be metres off
+    // the cockpit after the 40 staged frames.
+    const k = (mode === 'overview' || this.shotMode) ? 1 : Math.min(1, dt * 6);
     this.camPos.lerp(targetPos, k);
-    this.camLook.lerp(targetLook, Math.min(1, dt * 8));
+    this.camLook.lerp(targetLook, this.shotMode ? 1 : Math.min(1, dt * 8));
     const shake = (0.015 + speedN * 0.05 + (p.drifting ? 0.06 : 0)) * (mode === 'cockpit' ? 0.5 : 1);
     const shaky = this.camPos.clone();
     if (mode !== 'overview') {

@@ -123,6 +123,25 @@ export function applyShot(game, name) {
     game.hud.setBest(0);
     game.hud.setSector(1);
     game.hud.setLights(2);
+  } else if (name === 'cockpit') {
+    // POV from inside the car: dashboard + steering wheel that turns.
+    const s0 = L * 0.56;
+    placeCar(game, player, s0, -2.5);
+    player.speed = 52;
+    player.lap = 2;
+    player.totalProgress = L + s0;
+    placeCar(game, cars[1], s0 + 26, 2.5); cars[1].speed = 53; cars[1].lap = 2; cars[1].totalProgress = L + s0 + 26;
+    placeCar(game, cars[2], s0 + 48, -3); cars[2].speed = 51; cars[2].lap = 2; cars[2].totalProgress = L + s0 + 48;
+    placeCar(game, cars[3], s0 - 24, 3); cars[3].speed = 50; cars[3].lap = 2; cars[3].totalProgress = L + s0 - 24;
+    game.cameraMode = 'cockpit';
+    game.shotSteer = true;
+    stageClock(174.523, 82.1, 92.418);
+    game.hud.setLap(2, CONFIG.laps);
+    game.hud.setSpeed(187);
+    game.hud.setPosition(2, cars.length);
+    game.hud.setTime(174.523);
+    game.hud.setBest(92.418);
+    game.hud.setSector(2);
   } else if (name === 'finish') {
     const s0 = L - 14;
     placeCar(game, player, s0, 0);
