@@ -3,7 +3,7 @@
 // a cockpit (dashboard + steering wheel that turns with the input) for the
 // POV camera. Wheels spin with speed and steer at the front.
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { GLTFLoader } from 'three/addons/GLTFLoader.min.js';
 
 // The Blender model faces -Z in three.js (its nose is at -Z, wing at +Z),
 // so a car heading along direction d needs rotation.y = atan2(-d.x, -d.z).
